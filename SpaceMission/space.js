@@ -1,0 +1,54 @@
+const squad = [];
+
+const firstAstronaut = {
+  id: 1,
+  name: "Andy",
+  role: "Commander",
+  isEVAEligible: true,
+  priority: 3
+};
+
+// Creates a function for array and object
+const addCrewMember = (crew, astronaut) => {
+       // Iterate through the crew array
+  for (let i = 0; i < crew.length; i++) {
+      // If a crew member has the same ID, stop the function
+    if (crew[i].id === astronaut.id) {
+      console.log("Duplicate ID: " + astronaut.id);
+      return;
+    }
+  }
+    // Add the astronaut object to the crew array
+  crew.push(astronaut);
+
+}
+
+addCrewMember(squad, firstAstronaut);
+
+
+const remainingCrew = [
+  { id: 2, name: "Bart", role: "Pilot", isEVAEligible: false, priority: 8 },
+  { id: 3, name: "Caroline", role: "Engineer", isEVAEligible: true, priority: 4 },
+  { id: 4, name: "Diego", role: "Scientist", isEVAEligible: false, priority: 1 },
+  { id: 5, name: "Elise", role: "Medic", isEVAEligible: true, priority: 7 },
+  { id: 6, name: "Felix", role: "Navigator", isEVAEligible: true, priority: 6 },
+  { id: 7, name: "Gertrude", role: "Communications", isEVAEligible: false, priority: 4 },
+  { id: 8, name: "Hank", role: "Mechanic", isEVAEligible: true, priority: 2 },
+  { id: 9, name: "Irene", role: "Specialist", isEVAEligible: true, priority: 5 },
+  { id: 10, name: "Joan", role: "Technician", isEVAEligible: false, priority: 1 },
+]; 
+
+// Add remaining crew members to the squad
+for (const astronaut of remainingCrew) {
+  addCrewMember(squad, astronaut);
+}
+
+// Function to swap crew members in the squad array
+const swapCrewMembers = (crew, fromIndex, toIndex) => {
+    // Check if the indices are valid
+    if (fromIndex < 0 || fromIndex >= crew.length || toIndex < 0 || toIndex >= crew.length) {
+        console.log("Invalid indices");
+        return;
+    }
+
+}
