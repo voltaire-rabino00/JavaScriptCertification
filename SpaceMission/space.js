@@ -68,3 +68,5 @@ function getEVAReadyCrew(crew) {
   }  
   return eligible;
 }
+
+// Bubble Sort function to sort the crew array by priority
