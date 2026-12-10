@@ -54,9 +54,17 @@ const swapCrewMembers = (crew, fromIndex, toIndex) => {
     const updatedCrew = crew.slice();
     // Swap the crew members at the specified indices
     updatedCrew[toIndex] = updatedCrew.splice(fromIndex, 1, updatedCrew[toIndex])[0];
-
-    for (const member of updatedCrew) {
-      console.log(member.name);
-    }
     return updatedCrew;
+}
+// swap crew members in the squad array
+const updatedSquad = swapCrewMembers(squad, 2, 5);
+
+function getEVAReadyCrew(crew) {
+  const eligible = [];
+  for (let i = 0; i < crew.length; i++) {
+    if (crew[i].isEVAEligible) {
+      eligible.push(crew[i]);
+    }
+  }  
+  return eligible;
 }
