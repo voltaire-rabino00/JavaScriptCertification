@@ -50,5 +50,13 @@ const swapCrewMembers = (crew, fromIndex, toIndex) => {
         console.log("Invalid indices");
         return;
     }
+    // Create a shallow copy of the crew array
+    const updatedCrew = crew.slice();
+    // Swap the crew members at the specified indices
+    updatedCrew[toIndex] = updatedCrew.splice(fromIndex, 1, updatedCrew[toIndex])[0];
 
+    for (const member of updatedCrew) {
+      console.log(member.name);
+    }
+    return updatedCrew;
 }
