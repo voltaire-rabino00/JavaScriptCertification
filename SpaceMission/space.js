@@ -70,3 +70,14 @@ function getEVAReadyCrew(crew) {
 }
 
 // Bubble Sort function to sort the crew array by priority
+const sortByPriorityDescending = (crew) => {
+  for (let i = 0; i < crew.length - 1; i++) {
+    for (let j = 0; j < crew.length - 1 - i; j++){
+      if(crew[j].priority < crew [j + 1].priority) {
+        const temp = crew[j];
+        crew[j] = crew[j + 1];
+        crew[j + 1] = temp;
+      }
+    }
+  }
+}
