@@ -59,15 +59,6 @@ const swapCrewMembers = (crew, fromIndex, toIndex) => {
 // swap crew members in the squad array
 const updatedSquad = swapCrewMembers(squad, 2, 5);
 
-function getEVAReadyCrew(crew) {
-  const eligible = [];
-  for (let i = 0; i < crew.length; i++) {
-    if (crew[i].isEVAEligible) {
-      eligible.push(crew[i]);
-    }
-  }  
-  return eligible;
-}
 
 // Bubble Sort function to sort the crew array by priority
 const sortByPriorityDescending = (crew) => {
@@ -81,3 +72,26 @@ const sortByPriorityDescending = (crew) => {
     }
   }
 }
+
+// Function to get EVA ready crew members sorted by priority
+const getEVAReadyCrew = (crew) => {
+  const eligible = [];
+  for (let i = 0; i < crew.length; i++) {
+    if (crew[i].isEVAEligible) {
+      eligible.push(crew[i]);
+    }
+  }  
+  sortByPriorityDescending(eligible);
+  return eligible;
+}
+
+// Get the EVA ready crew members from the updated squad and log their names
+const EVAReadySquad = getEVAReadyCrew(updatedSquad);
+
+const chunkCrew = (crew, size) => {
+  if(size < 1) {
+    console.log("Chunk size must be >= 1");
+    return;
+  }
+}
+
