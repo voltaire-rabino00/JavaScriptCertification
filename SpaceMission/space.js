@@ -62,8 +62,11 @@ const updatedSquad = swapCrewMembers(squad, 2, 5);
 
 // Bubble Sort function to sort the crew array by priority
 const sortByPriorityDescending = (crew) => {
+  // Loop through the crew array and compare the priority of each member
   for (let i = 0; i < crew.length - 1; i++) {
+    // Loop through the crew array again to compare adjacent members
     for (let j = 0; j < crew.length - 1 - i; j++){
+      // If the priority of the current member is less than the next member, swap them
       if(crew[j].priority < crew [j + 1].priority) {
         const temp = crew[j];
         crew[j] = crew[j + 1];
@@ -76,6 +79,7 @@ const sortByPriorityDescending = (crew) => {
 // Function to get EVA ready crew members sorted by priority
 const getEVAReadyCrew = (crew) => {
   const eligible = [];
+  // Loop through the crew array and check if each member is eligible for EVA
   for (let i = 0; i < crew.length; i++) {
     if (crew[i].isEVAEligible) {
       eligible.push(crew[i]);
@@ -88,13 +92,16 @@ const getEVAReadyCrew = (crew) => {
 // Get the EVA ready crew members from the updated squad and log their names
 const EVAReadySquad = getEVAReadyCrew(updatedSquad);
 
+// Function to chunk the crew array into smaller arrays of a specified size
 const chunkCrew = (crew, size) => {
   if(size < 1) {
     console.log("Chunk size must be >= 1");
     return;
   }
 
+  // Create an array to hold the chunks
   const chunks = [];
+  // Loop through the crew array and slice it into chunks of the specified size
   for (let i = 0; i < crew.length; i += size) {
     chunks.push(crew.slice(i, i + size));
   }
