@@ -110,11 +110,13 @@ const chunkCrew = (crew, size) => {
 
 const EVAChunks = chunkCrew(EVAReadySquad, 3);
 
-// Log the names of the crew members in each chunk
-for (let i = 0; i < EVAChunks.length; i++) {
-  console.log(`Chunk ${i + 1}:`);
-  // Loop through each crew member in the chunk and log their name
-  for (let j = 0; j < EVAChunks[i].length; j++) {
-    console.log(`${EVAChunks[i][j].name}`);
+// Function to print the crew summary sorted by priority
+const printCrewSummary = (crew) => {
+  const sorted = crew.slice();
+  sortByPriorityDescending(sorted);
+  for (const astronaut of sorted) {
+    console.log(astronaut.name);
   }
 }
+
+printCrewSummary(updatedSquad);
