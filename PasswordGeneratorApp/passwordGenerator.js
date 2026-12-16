@@ -10,5 +10,5 @@ const generatePassword = (passwordLength) => {
 };
 
 
-const password = generatePassword(7);
+const password = generatePassword(15);
 console.log(`Generated password: ${password}`);
