@@ -76,16 +76,41 @@ const checkinDevice = (ledger, assetTag) => {
 };
 
 const listOverdueDevices = (ledger, today) => {
+  // Create an array to hold overdue devices
   const overDue = [];
+
+  // Split the today date into month, day, and year for comparison
+  const [todayMonth, todayDay, todayYear] = today
+    .split("/")
+    .map(Number);
+
   for (const dueDevices of Object.values(ledger)) {
-    if (dueDevices.status === "CheckedOut" && dueDevices.dueDate < today) {
+    const [dueMonth, dueDay, dueYear] = dueDevices.dueDate
+      .split("/")
+      .map(Number);
+
+    if (
+      dueDevices.status === "CheckedOut" &&
+      (
+        dueYear < todayYear ||
+        (dueYear === todayYear && dueMonth < todayMonth) ||
+        (dueYear === todayYear && dueMonth === todayMonth && dueDay < todayDay)
+      )
+    ) {
       overDue.push(dueDevices);
     }
   }
 
-  return overDue;
+  overDue.sort((a, b) => {
+    const [monthA, dayA, yearA] = a.dueDate.split("/").map(Number);
+    const [monthB, dayB, yearB] = b.dueDate.split("/").map(Number);
 
+    return yearA - yearB || monthA - monthB || dayA - dayB;
+  });
+
+  return overDue;
 };
+
 
 const serializeLedger = (ledger) => {
   return JSON.stringify(ledger);
@@ -94,3 +119,7 @@ const serializeLedger = (ledger) => {
 const loadLedger = (json) => {
   return JSON.parse(json);
 };
+
+const result = listOverdueDevices(equipmentLedger, "11/1/2025");
+
+console.log(result);
