@@ -25,3 +25,20 @@ const equipmentLedger = {
   },
 };
 
+const checkoutDevice = (ledger, assetTag, borrower) => {
+  const updatedLedger = loadLedger(serializeLedger(ledger));
+  
+  if (updatedLedger[assetTag]) {
+    if (updatedLedger[assetTag].status === "CheckedIn") {
+      updatedLedger[assetTag].status = "CheckedOut";
+      updatedLedger[assetTag].borrower.name = borrower.name;
+      updatedLedger[assetTag].borrower.email = borrower.email;
+      updatedLedger[assetTag].dueDate = calculateDueDate();
+      return {
+        ledger: updatedLedger,
+        message: confirmationString
+      }
+    }
+  }
+}
+
