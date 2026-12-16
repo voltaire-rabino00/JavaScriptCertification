@@ -1,44 +1,23 @@
 const equipmentLedger = {
-  1: {
-    type: "PC",
-    status: "CheckedOut",
-    borrower: { name: "John Smith", email: "john@acme.org" },
-    dueDate: "11/30/2025",
-  },
-  2: {
-    type: "Laptop",
-    status: "CheckedIn",
-    borrower: { name: "", email: "" },
-    dueDate: "",
-  },
-  3: {
-    type: "Laptop",
-    status: "CheckedOut",
-    borrower: { name: "Jane Doe", email: "jane@acme.org" },
-    dueDate: "10/31/2025",
-  },
-  4: {
-    type: "iPad",
-    status: "CheckedIn",
-    borrower: { name: "", email: "" },
-    dueDate: "",
-  },
+  "1": { type: "PC", status: "CheckedOut", borrower: { name: "John Smith", email: "john@acme.org" }, dueDate: "11/30/2025" },
+  "2": { type: "Laptop", status: "CheckedIn", borrower: { name: "", email: "" }, dueDate: "" },
+  "3": { type: "Laptop", status: "CheckedOut", borrower: { name: "Jane Doe", email: "jane@acme.org" }, dueDate: "10/31/2025" },
+  "4": { type: "iPad", status: "CheckedIn", borrower: { name: "", email: "" }, dueDate: "" }
 };
 
 const checkoutDevice = (ledger, assetTag, borrower) => {
-  const updatedLedger = loadLedger(serializeLedger(ledger));
-  
-  if (updatedLedger[assetTag]) {
-    if (updatedLedger[assetTag].status === "CheckedIn") {
-      updatedLedger[assetTag].status = "CheckedOut";
-      updatedLedger[assetTag].borrower.name = borrower.name;
-      updatedLedger[assetTag].borrower.email = borrower.email;
-      updatedLedger[assetTag].dueDate = calculateDueDate();
-      return {
+  const updatedLedger = loadLedger(serializedLedger(ledger));
+
+  if (!updatedLedger[assetTag]) {
+    return {
         ledger: updatedLedger,
         message: confirmationString
-      }
+    }
+  }
+  if (updatedLedger[assetTag].status === "CheckedOut") {
+    return {
+      ledger: updatedLedger,
+      message: confirmationString
     }
   }
 }
-
