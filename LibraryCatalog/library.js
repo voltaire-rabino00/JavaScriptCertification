@@ -50,4 +50,20 @@ const parseCatalog = (rawCards) => {
 
 const catalog = parseCatalog(rawCatalogCards);
 
-console.log(catalog.length);
+const findByAuthor = (catalog, author) => {
+  const searchTerm = author.toLowerCase();
+  const results = [];
+  for (const book of catalog) {
+    if (book.author.toLowerCase().includes(searchTerm)) {
+      results.push(book);
+    }
+  }
+  return results;
+}
+
+const kingBooks = findByAuthor(catalog, "king");
+
+for (let i = 0; i < kingBooks.length; i++) {
+  console.log(`${kingBooks[i].title} ${kingBooks[i].year}`);
+  console.log(kingBooks.length);
+}
